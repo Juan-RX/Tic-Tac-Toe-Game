@@ -1,0 +1,42 @@
+.title {
+  text-align: center;
+  font-family: sans-serif;
+}
+
+.game-border {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 10px;
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+  aspect-ratio: 1 / 1;
+  background-color: black;
+  padding: 10px;
+  border-radius: 10px;
+}
+
+.celda {
+  width: 100%;
+  height: 100%;
+  background-color: white;
+  font-size: 3.5rem;
+  font-weight: bold;
+  font-family: sans-serif;
+  color: #222;
+  border: none;
+
+}
+
+.boton {
+  display: block;
+  margin: 20px auto;
+  padding: 10px 20px;
+  font-size: 1.2rem;
+  background-color: #000000;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
