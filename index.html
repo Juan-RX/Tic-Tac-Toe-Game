@@ -11,6 +11,14 @@
 <body>
   <h1 class="title">Tic-Tac-Toe Game</h1>
 
+  <div style="text-align: center; margin-bottom: 20px;">
+    <label for="modo-juego" style="color: white; font-family: sans-serif; font-size: 1.2rem;">Modo: </label>
+    <select id="modo-juego" class="" style="margin: 0; display: inline-block;">
+      <option value="PvP">Jugador vs Jugador</option>
+      <option value="PvE">Jugador vs CPU</option>
+    </select>
+  </div>
+
   <section id="tablero" class="game-border">
 
     <button class="celda" data-fila="0" data-columna="0"></button>
@@ -28,6 +36,8 @@
 
 
   <button id="btn-reinicio" class="boton">Reiniciar Partida</button>
+
+
 </body>
 
 <script src="script.js"></script>

@@ -1,5 +1,12 @@
 let jugadorActual = "X";
 let juegoActivo = true;
+let jugarCPU = false;
+
+const selectModoJuego = document.getElementById("modo-juego");
+selectModoJuego.addEventListener("change", (event) => {
+  jugarCPU = event.target.value === "PvE";
+  btnReinicio.click(); // Reiniciar el juego al cambiar el modo
+});
 
 let matriz = [
   ["", "", ""],
@@ -27,12 +34,16 @@ const table = document.getElementById("tablero");
 
 table.addEventListener("click", (event) => {
 
+  if (jugarCPU && jugadorActual === "0") {
+    return; // Si es el turno de la CPU, no permitir que el jugador haga clic
+  }
+
   const clickCelda = event.target;
 
   if (clickCelda.classList.contains("celda") && clickCelda.textContent === "") {
     const fila = clickCelda.getAttribute("data-fila");
     const columna = clickCelda.getAttribute("data-columna");
-    
+
     event.target.textContent = jugadorActual;
     matriz[fila][columna] = jugadorActual;
     revisarJuego();
@@ -60,6 +71,41 @@ btnReinicio.addEventListener("click", () => {
 
 function cambiarJugador() {
   jugadorActual = jugadorActual === "X" ? "O" : "X";
+
+  if (juegoActivo && jugarCPU && jugadorActual === "O") {
+    setTimeout(movimientoCPU, 500); // Llamar a la función de movimiento de la CPU después de 500 ms
+  }
+}
+
+function movimientoCPU() {
+
+  let movimientosDisponibles = [];
+
+  for (let fila = 0; fila < 3; fila++) {
+    for (let columna = 0; columna < 3; columna++) {
+      if (matriz[fila][columna] === "") {
+        movimientosDisponibles.push({ fila: fila, columna: columna });
+      }
+    }
+  }
+
+  if (movimientosDisponibles.length === 0) return;
+
+  const movimientoAleatorio = Math.floor(Math.random() * movimientosDisponibles.length);
+  const movimiento = movimientosDisponibles[movimientoAleatorio];
+
+  const fila = movimiento.fila;
+  const columna = movimiento.columna;
+
+  matriz[fila][columna] = jugadorActual;
+
+  const botonVisual = document.querySelector(`.celda[data-fila="${fila}"][data-columna="${columna}"]`);
+  botonVisual.textContent = jugadorActual;
+
+  revisarJuego();
+  if (juegoActivo) {
+    cambiarJugador();
+  }
 }
 
 function revisarJuego() {
@@ -94,5 +140,6 @@ function revisarJuego() {
   }
 
 }
+
 
 
