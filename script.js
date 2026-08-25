@@ -124,7 +124,7 @@ function revisarJuego() {
     if (valor1 !== "" && valor1 === valor2 && valor2 === valor3) {
       setTimeout(() => {
         alert(`¡El jugador ${valor1} ha ganado!`);
-      });
+      }, 100);
       juegoActivo = false;
       return;
     }
